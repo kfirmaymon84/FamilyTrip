@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מסלול פולין 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap');
+
+  :root{
+    --ink:#26312b;
+    --parchment:#efe6d4;
+    --parchment-dark:#e3d6b8;
+    --forest:#3f5d4e;
+    --forest-dark:#2c4238;
+    --rust:#b5542c;
+    --mustard:#c98a3c;
+    --line:#c9b98d;
+    --card:#f8f3e6;
+    --yes:#3f5d4e;
+    --no:#a63d40;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(181,84,44,0.06), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(63,93,78,0.08), transparent 45%);
+    color:var(--ink);
+    font-family:'Heebo',sans-serif;
+    line-height:1.55;
+    padding-bottom:60px;
+  }
+  h1,h2,h3,.stamp-num{font-family:'Frank Ruhl Libre',serif;}
+
+  header.hero{
+    position:relative;
+    padding:38px 20px 30px;
+    text-align:center;
+    border-bottom:3px double var(--forest);
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 22px, rgba(63,93,78,0.03) 22px, rgba(63,93,78,0.03) 44px);
+  }
+  .eyebrow{
+    letter-spacing:.12em;
+    font-size:12px;
+    color:var(--rust);
+    font-weight:700;
+    text-transform:uppercase;
+  }
+  header.hero h1{
+    font-size:clamp(28px,7vw,44px);
+    margin:8px 0 6px;
+    color:var(--forest-dark);
+    font-weight:900;
+  }
+  .route-line{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:15px;
+    color:var(--ink);
+    opacity:.8;
+    margin-top:6px;
+    flex-wrap:wrap;
+  }
+  .route-line .dash{color:var(--mustard);font-size:18px;}
+  .car-note{
+    display:inline-block;
+    margin-top:14px;
+    font-size:12.5px;
+    background:rgba(63,93,78,0.1);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:6px 14px;
+    color:var(--forest-dark);
+    font-weight:500;
+  }
+
+  .name-bar{
+    max-width:640px;
+    margin:22px auto 0;
+    padding:14px 16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .name-bar label{font-size:14px;font-weight:500;white-space:nowrap;}
+  .name-bar input{
+    flex:1;
+    min-width:140px;
+    padding:9px 12px;
+    border:1px solid var(--line);
+    border-radius:7px;
+    font-family:inherit;
+    font-size:14px;
+    background:#fffdf7;
+  }
+  .name-status{font-size:12px;color:var(--forest);font-weight:500;}
+
+  main{max-width:640px;margin:0 auto;padding:26px 16px;}
+
+  .day-card{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin-bottom:26px;
+    overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,0.03);
+  }
+  .leg-title{
+    text-align:center;
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--forest);
+    font-weight:700;
+    margin:34px 0 14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .leg-title::before,.leg-title::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .day-head{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:18px 18px 10px;
+  }
+  .stamp{
+    flex-shrink:0;
+    width:56px;height:56px;
+    border:2px dashed var(--rust);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:rotate(-6deg);
+    color:var(--rust);
+  }
+  .stamp .stamp-num{font-size:22px;font-weight:900;line-height:1;}
+  .day-titles{flex:1;}
+  .day-loc{font-size:12px;color:var(--mustard);font-weight:700;letter-spacing:.06em;}
+  .day-titles h2{font-size:19px;margin:2px 0 0;color:var(--forest-dark);}
+
+  .day-body{padding:0 18px 6px;font-size:14.5px;}
+  .day-body p{margin:8px 0;}
+
+  .logistics{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:2px 18px 4px;
+  }
+  .logistics .chip{
+    font-size:12px;
+    background:rgba(63,93,78,0.08);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:5px 12px;
+    color:var(--forest-dark);
+  }
+  .logistics .chip b{color:var(--rust);}
+
+  .opts-grid{
+    padding:10px 18px 4px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .opt-card{
+    background:#fffdf7;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .opt-icon{
+    width:100%;
+    height:150px;
+    position:relative;
+    display:block;
+    border-bottom:1px solid var(--line);
+    background:var(--parchment-dark);
+    overflow:hidden;
+  }
+  .opt-icon img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .opt-icon-fallback{
+    display:none;
+    width:100%;
+    height:100%;
+    align-items:center;
+    justify-content:center;
+    background:
+      repeating-linear-gradient(45deg, rgba(63,93,78,0.045), rgba(63,93,78,0.045) 10px, transparent 10px, transparent 20px),
+      var(--parchment-dark);
+  }
+  .opt-icon-fallback svg{width:58px;height:58px;color:var(--forest-dark);}
+  .opt-body{padding:10px 12px 12px;}
+  .opt-body .opt-label{font-size:13.5px;font-weight:700;color:var(--forest-dark);display:block;margin-bottom:6px;}
+  .opt-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;}
+  .opt-meta .tag{
+    border-radius:20px;
+    padding:4px 10px;
+    font-weight:600;
+  }
+  .opt-meta .time-tag{background:rgba(63,93,78,0.12);color:var(--forest-dark);}
+  .opt-meta .price-tag{background:rgba(181,84,44,0.12);color:var(--rust);}
+  .opt-links{
+    display:flex;
+    gap:12px;
+    margin-top:8px;
+  }
+  .opt-links a{
+    font-size:12px;
+    font-weight:600;
+    color:var(--forest);
+    text-decoration:none;
+    border-bottom:1px solid var(--forest);
+  }
+  .opt-links a:hover{color:var(--rust);border-color:var(--rust);}
+
+  .vote-row{
+    display:flex;
+    gap:10px;
+    padding:14px 18px 8px;
+  }
+  .vote-btn{
+    flex:1;
+    padding:10px 8px;
+    border-radius:9px;
+    border:1.5px solid var(--line);
+    background:#fffdf7;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    transition:transform .12s ease, background .15s ease, border-color .15s ease;
+  }
+  .vote-btn:hover{transform:translateY(-1px);}
+  .vote-btn.yes.active{background:var(--yes);border-color:var(--yes);color:#fff;}
+  .vote-btn.no.active{background:var(--no);border-color:var(--no);color:#fff;}
+
+  .votes-list{
+    padding:0 18px;
+    font-size:12.5px;
+    color:#5c6b62;
+    min-height:16px;
+  }
+  .votes-list span{display:inline-block;margin-inline-end:10px;}
+
+  .notes{padding:10px 18px 18px;}
+  .note{
+    background:rgba(63,93,78,0.06);
+    border-radius:8px;
+    padding:8px 10px;
+    margin-bottom:6px;
+    font-size:13px;
+  }
+  .note .meta{font-size:11px;color:var(--forest);font-weight:700;margin-inline-end:6px;}
+  .note-form{display:flex;gap:8px;margin-top:8px;}
+  .note-form input{
+    flex:1;
+    padding:8px 10px;
+    border:1px solid var(--line);
+    border-radius:7px;
+    font-family:inherit;
+    font-size:13px;
+    background:#fffdf7;
+  }
+  .note-form button{
+    padding:8px 14px;
+    border-radius:7px;
+    border:none;
+    background:var(--forest);
+    color:#fff;
+    font-family:inherit;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .note-form button:disabled{opacity:.5;cursor:default;}
+
+  .budget-toggle{
+    display:block;
+    max-width:640px;
+    margin:8px auto 0;
+    text-align:center;
+    color:var(--forest);
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .budget-box{
+    max-width:640px;
+    margin:14px auto 0;
+    padding:16px 18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    font-size:13.5px;
+    display:none;
+  }
+  .budget-box.open{display:block;}
+  .budget-box table{width:100%;border-collapse:collapse;margin-top:8px;}
+  .budget-box td{padding:5px 0;border-bottom:1px solid var(--line);}
+  .budget-box td:last-child{text-align:left;color:var(--rust);font-weight:700;white-space:nowrap;}
+  .budget-box tr.total td{font-weight:900;color:var(--forest-dark);border-bottom:none;}
+
+  .loading-note{
+    text-align:center;
+    font-size:13px;
+    color:#8a7f5d;
+    padding:8px 0 18px;
+  }
+  footer{
+    text-align:center;
+    font-size:12px;
+    color:#8a7f5d;
+    padding:20px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">משפחת מימון &middot; קיץ 2026</div>
+  <h1>מסלול כוכב כפול לפולין</h1>
+  <div class="route-line">
+    <span>קרקוב</span><span class="dash">✳</span><span>ורשה</span><span class="dash">·</span><span>10 ימים</span><span class="dash">·</span><span>5 נוסעים</span>
+  </div>
+  <div class="car-note">🚗 נוסעים עם רכב שכור לכל הטיול — זמני הנסיעה בכל אופציה מחושבים לפי נהיגה עצמאית</div>
+
+  <div class="name-bar">
+    <label for="nameInput">השם שלך:</label>
+    <input id="nameInput" type="text" placeholder="לדוגמה: כפיר / חופית" />
+    <span class="name-status" id="nameStatus"></span>
+  </div>
+</header>
+
+<span class="budget-toggle" id="budgetToggle">הצג/הסתר סיכום תקציב משוער</span>
+<div class="budget-box" id="budgetBox">
+  <table>
+    <tr><td>טיסות (open-jaw, 5 נוסעים)</td><td>7,000–9,500 ₪</td></tr>
+    <tr><td>רכב שכור לכל הטיול (10 ימים)</td><td>1,200–1,750 ₪</td></tr>
+    <tr><td>דלק</td><td>300–400 ₪</td></tr>
+    <tr><td>חניה בערים</td><td>250–350 ₪</td></tr>
+    <tr><td>מלונות (9 לילות סה"כ)</td><td>4,250–5,600 ₪</td></tr>
+    <tr><td>אטרקציות ופעילויות</td><td>1,300–1,800 ₪</td></tr>
+    <tr><td>אוכל</td><td>1,300–1,800 ₪</td></tr>
+    <tr><td>שונות ורזרבה</td><td>700–1,000 ₪</td></tr>
+    <tr class="total"><td>סה"כ משוער</td><td>~16,300–22,200 ₪</td></tr>
+  </table>
+</div>
+
+<main id="days"></main>
+
+<footer>עודכן לאחרונה על ידי קלוד &middot; ההערות והסימונים שלכם נשמרים ומשותפים אוטומטית דרך Firebase</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script>
+const STORE_PREFIX = "poland2026:";
+
+const ICONS = {
+  square: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="45" width="18" height="40"/><rect x="32" y="30" width="20" height="55"/><path d="M32 30 L42 15 L52 30 Z"/><rect x="56" y="50" width="16" height="35"/><rect x="76" y="40" width="14" height="45"/><line x1="6" y1="85" x2="94" y2="85"/></svg>`,
+  underground: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 80 V45 A35 35 0 0 1 85 45 V80"/><line x1="10" y1="80" x2="90" y2="80"/><circle cx="50" cy="55" r="7" fill="currentColor" stroke="none"/><path d="M50 62 V72"/><ellipse cx="30" cy="72" rx="6" ry="4"/><ellipse cx="70" cy="68" rx="5" ry="8"/></svg>`,
+  castle: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="35" width="16" height="15"/><rect x="15" y="50" width="16" height="35"/><rect x="70" y="35" width="16" height="15"/><rect x="70" y="50" width="16" height="35"/><rect x="38" y="20" width="24" height="65"/><path d="M38 20 L50 8 L62 20"/><line x1="10" y1="85" x2="90" y2="85"/><rect x="46" y="60" width="8" height="25"/></svg>`,
+  mine: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12 L72 30 L64 85 H36 L28 30 Z"/><path d="M50 12 V85"/><path d="M28 30 L64 85"/><path d="M72 30 L36 85"/></svg>`,
+  mountain: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="78" cy="22" r="8"/><path d="M8 80 L35 40 L50 58 L62 42 L92 80 Z"/><path d="M35 40 L42 50 L28 50 Z" fill="currentColor" stroke="none"/></svg>`,
+  cablecar: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 85 L45 20 L92 85 Z"/><line x1="20" y1="18" x2="88" y2="60"/><rect x="60" y="52" width="16" height="12" rx="2"/><line x1="64" y1="64" x2="64" y2="70"/><line x1="72" y1="64" x2="72" y2="70"/></svg>`,
+  cave: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 85 L38 28 L62 28 L94 85 Z"/><path d="M42 85 V60 A8 8 0 0 1 58 60 V85"/></svg>`,
+  coaster: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 70 Q20 30 34 55 Q42 70 34 55 Q26 42 40 30 Q54 18 62 35 Q68 48 80 40 Q90 34 94 45"/><line x1="20" y1="70" x2="20" y2="85"/><line x1="55" y1="70" x2="55" y2="85"/><line x1="80" y1="55" x2="80" y2="85"/></svg>`,
+  atom: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="50" r="6" fill="currentColor" stroke="none"/><ellipse cx="50" cy="50" rx="42" ry="16"/><ellipse cx="50" cy="50" rx="42" ry="16" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="42" ry="16" transform="rotate(120 50 50)"/></svg>`,
+  park: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="30" r="18"/><line x1="38" y1="46" x2="38" y2="75"/><line x1="20" y1="85" x2="56" y2="85"/><path d="M62 80 Q75 68 88 80"/><path d="M62 88 Q75 76 88 88"/></svg>`,
+  pawprint: `<svg viewBox="0 0 100 100" fill="currentColor" stroke="none"><ellipse cx="50" cy="65" rx="22" ry="18"/><ellipse cx="24" cy="38" rx="9" ry="12"/><ellipse cx="46" cy="24" rx="9" ry="12"/><ellipse cx="70" cy="26" rx="9" ry="12"/><ellipse cx="86" cy="44" rx="8" ry="11"/></svg>`,
+  gingerbread: `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="22" r="12"/><path d="M50 34 V60"/><path d="M50 40 L28 30"/><path d="M50 40 L72 30"/><path d="M50 60 L34 88"/><path d="M50 60 L66 88"/><circle cx="44" cy="52" r="2" fill="currentColor"/><circle cx="56" cy="52" r="2" fill="currentColor"/></svg>`
+};
+
+function commonsFile(name){
+  return "https://commons.wikimedia.org/wiki/Special:FilePath/" + name.replace(/ /g, "_");
+}
+
+const IMGSRC = {
+  rynek:        commonsFile("Rynek Główny 3, Kraków.JPG"),
+  underground:  commonsFile("Kramy Bogate w podziemiach Rynku w Krakowie.JPG"),
+  wawel:        commonsFile("Wawel castle.jpg"),
+  kazimierz:    commonsFile("Remuh Synagogue, 40 Szeroka street, Kazimierz, Krakow, Poland.jpg"),
+  wieliczka:    commonsFile("Wieliczka salt mine.jpg"),
+  zakopane:     commonsFile("Zakopane.jpg"),
+  gubalowka:    commonsFile("Gubalowka Mountain funicular railway.JPG"),
+  ojcow:        commonsFile("Ojcowski Park Narodowy.jpg"),
+  energylandia: commonsFile("Energylandia - Entrance (2018).jpg"),
+  warsawold:    commonsFile("Old Town Market Square, Warsaw 01.jpg"),
+  royalcastle:  commonsFile("Southern side of the Royal Castle in Warsaw.jpg"),
+  lazienki:     commonsFile("Palace on the Water, Łazienki Park, Warsaw.jpg"),
+  copernicus:   commonsFile("Centrum Nauki Kopernik 2018.jpg"),
+  zoo:          commonsFile("Gorilla at Warsaw Zoo.jpg"),
+  torun:        commonsFile("Torun Stare Miasto.JPG")
+};
+
+const MAPS = {
+  rynek:        {lat:50.0618971, lng:19.936756,   pid:"ChIJZ9pVBBJbFkcRMw11Gwf1x8M"},
+  underground:  {lat:50.061934,  lng:19.93777,    pid:"ChIJERHICBJbFkcRo-dPAVreKqU"},
+  wawel:        {lat:50.0541115, lng:19.935423,   pid:"ChIJ9Rk2BW1bFkcRmKV_1sTfuaw"},
+  kazimierz:    {lat:50.0485563, lng:19.9447183,  pid:"ChIJ74t9LmpbFkcR117OG5wuZ2I"},
+  wieliczka:    {lat:49.983502,  lng:20.0551878,  pid:"ChIJS46BBdhDFkcRFbST_a5JJZc"},
+  zakopane:     {lat:49.299181,  lng:19.9495621,  pid:"ChIJOTnvlJLyFUcRoKZrcaGHjd8"},
+  gubalowka:    {lat:49.298524,  lng:19.9454401,  pid:"ChIJ78RhB5vyFUcRRilY1ehRreE"},
+  ojcow:        {lat:50.2070516, lng:19.8178761,  pid:"ChIJjxdFEPlVFkcR8eeKXAhqE80"},
+  energylandia: {lat:49.9994976, lng:19.4112392,  pid:"ChIJGW2UsWqTFkcRCUTc99B1_Gk"},
+  warsawold:    {lat:52.2477331, lng:21.0136079,  pid:"ChIJ3Xb5SW_MHkcRT2114lb00lA"},
+  royalcastle:  {lat:52.2477436, lng:21.0141275,  pid:"ChIJB1RFG2bMHkcRvslJ-0ahGSA"},
+  lazienki:     {lat:52.2146733, lng:21.0328941,  pid:"ChIJ435ebh7NHkcRcaqhXGG2Vow"},
+  copernicus:   {lat:52.2418552, lng:21.0287271,  pid:"ChIJ0cxQolvMHkcRYAlBuLnx1gg"},
+  zoo:          {lat:52.2581092, lng:21.0215756,  pid:"ChIJHUmpu2zMHkcRna4vwLrUdhk"},
+  torun:        {lat:53.0107398, lng:18.6025879,  pid:"ChIJS7LqHR41A0cRHc3HFqvQ1qU"}
+};
+
+function mapsUrl(key){
+  const m = MAPS[key];
+  if(!m) return null;
+  return `https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lng}&query_place_id=${m.pid}`;
+}
+
+const SITES = {
+  wawel: "https://wawel.krakow.pl/",
+  wieliczka: "https://www.kopalnia.pl/",
+  energylandia: "https://energylandia.pl/",
+  copernicus: "https://www.kopernik.org.pl/",
+  royalcastle: "https://www.zamek-krolewski.pl/",
+  lazienki: "https://www.lazienki-krolewskie.pl/pl",
+  zoo: "https://zoo.waw.pl/",
+  underground: "https://muzeumkrakowa.pl/en/branches/rynek-underground",
+  gubalowka: "http://www.pkl.pl/gubalowka/gubalowka.html",
+  zakopane: "http://www.zakopane.pl"
+};
+
+const DAYS = [
+  {id:"day1", leg:null, loc:"קרקוב · יום 1", title:"הגעה לקרקוב",
+   body:"<p>טיסה ישירה תל אביב–קרקוב, איסוף הרכב השכור בשדה התעופה, והתמקמות במלון. אחר כך פעילות קלילה — אחרי טיסה עם ילדים עדיף משהו לא מאמץ.</p>",
+   logistics:[
+     {label:"טיסה הלוך-חזור לנוסע (הערכה)", value:"1,400–1,900 ₪"},
+     {label:"רכב שכור, ליום", value:"~150–220 PLN"},
+     {label:"לינה למשפחה, ללילה", value:"450–600 ₪"}
+   ],
+   opts:[
+     {icon:"square", loc:"rynek", label:"א' — טיול רגלי בכיכר השוק, בזיליקת מריה מבחוץ, קריאת החצוצרן מהמגדל, ואולי סיבוב בעגלה רתומה לסוסים", price:"חינם (עגלה בתשלום נפרד)", time:"כ-20 דק' נהיגה מהשדה + חניה במלון, אח\"כ הכל ברגל"},
+     {icon:"underground", loc:"underground", label:"ב' — מוזיאון התת-קרקע של הכיכר (Rynek Underground) — תערוכה אינטראקטיבית עם אזור לילדים, נעים אחרי טיסה", price:"~83 ₪ למשפחה", time:"כ-20 דק' נהיגה מהשדה, חניה סמוכה לכיכר"}
+   ]},
+
+  {id:"day2", loc:"קרקוב · יום 2", title:"וואוול וקז'ימייז'",
+   body:"<p>וואוול מבחוץ + חצרות + מאורת הדרקון ליד הנהר. אחה\"צ: רובע קז'ימייז' היהודי לשעבר.</p>",
+   logistics:[],
+   opts:[
+     {icon:"castle", loc:"wawel", label:"א' — חוץ הטירה + מאורת הדרקון (12 PLN למבוגר)", price:"~48 ₪ למשפחה", time:"5 דק' נהיגה מהמלון או 15 דק' הליכה"},
+     {icon:"castle", loc:"wawel", label:"ב' — גם חדרי המדינה בטירה", price:"~30 PLN למבוגר נוסף", time:"אותו מיקום, שווה לתכנן עוד שעה"},
+     {icon:"square", loc:"kazimierz", label:"רובע קז'ימייז' — הליכה בין בתי כנסת ובתי קפה", price:"חינם", time:"5 דק' נהיגה מוואוול, חניה ברחוב"}
+   ]},
+
+  {id:"day3", loc:"קרקוב · יום 3", title:"מכרות המלח וויליצ'קה",
+   body:"<p>אתר מורשת עולמית של אונסק\"ו, 15 ק\"מ מקרקוב. כ-2.5–3 שעות סיור, כ-800 מדרגות למטה (יש מעלית לחזרה).</p>",
+   logistics:[],
+   opts:[
+     {icon:"mine", loc:"mine", label:"א' — נהיגה עצמאית ברכב + כרטיס משפחתי מראש באתר", price:"~440 ₪ למשפחה (כרטיסים)", time:"כ-20–25 דק' נהיגה מקרקוב, יש חניון באתר"},
+     {icon:"mine", loc:"mine", label:"ב' — טור מאורגן עם איסוף מהמלון (בלי לנהוג בעצמכם)", price:"~250–300 ₪ לנוסע", time:"איסוף מהמלון, כ-25 דק' נסיעה במיניבוס"}
+   ]},
+
+  {id:"day4", loc:"קרקוב · יום 4", title:"זקופנה וההרים הטטרה",
+   body:"<p>נסיעה של כ-2 שעות ברכב. פוניקולר גובאלובקה, רחוב קרופובקי, טעימת גבינת אוצ'יפק.</p>",
+   logistics:[],
+   opts:[
+     {icon:"cablecar", loc:"cablecar", label:"א' — נהיגה עצמאית לזקופנה + פוניקולר גובאלובקה", price:"~330–400 ₪ למשפחה", time:"כ-2 שעות נהיגה כל כיוון (S7), חניה בתשלום בעיר"},
+     {icon:"mountain", loc:"mountain", label:"ב' — טור מאורגן (מיניבאן + מדריך) + מעיינות חמים בחוצ'ולוב", price:"~750–1,500 ₪ למשפחה", time:"איסוף מהמלון, כ-2 שעות נסיעה, נוח יותר בלי לנהוג בהרים"},
+     {icon:"cave", loc:"cave", label:"חלופה — פארק לאומי אויצוב (טבע, מערות קטנות, טירה)", price:"כמעט חינם", time:"כ-30 דק' נהיגה מקרקוב"}
+   ]},
+
+  {id:"day5", loc:"קרקוב · יום 5", title:"יום כיף לילדים",
+   body:"<p>הבחירה בין פארק שעשועים גדול לבין יום רגוע וזול בעיר.</p>",
+   logistics:[],
+   opts:[
+     {icon:"coaster", loc:"coaster", label:"א' — אנרג'ילנדיה, נהיגה עצמאית", price:"~830–900 ₪ למשפחה (כרטיסים)", time:"כ-45–50 דק' נהיגה מקרקוב, חניה גדולה במקום"},
+     {icon:"square", loc:"rynek", label:"ב' — יום רגוע: פארק פלנטי, גן החיות של קרקוב, טיילת הוויסלה", price:"כמעט חינם", time:"הכל בתוך קרקוב, 5–10 דק' נהיגה"}
+   ]},
+
+  {id:"day6", leg:"נסיעה בין הכוכבים + ורשה", loc:"מעבר · יום 6", title:"נסיעה לוורשה",
+   body:"<p>עם רכב שכור לכל הטיול, הדרך הפשוטה היא לנהוג בעצמכם — אין צורך להחזיר ולשכור רכב מחדש.</p>",
+   logistics:[],
+   opts:[
+     {icon:"square", loc:"warsawold", label:"א' — נהיגה עצמאית מקרקוב לוורשה (כביש S7/A4)", price:"דלק בלבד, כ-150–200 PLN", time:"כ-3:30–4:30 שעות נהיגה, כ-300 ק\"מ, מומלץ עצירת אמצע"},
+     {icon:"square", loc:"warsawold", label:"ב' — רכבת EIP (2:20 שעות) + החזרת הרכב בקרקוב ושכירה חדשה בוורשה", price:"רכבת כ-250–350 ₪ + עמלת רכב חד-כיווני", time:"2:20 שעות רכבת, אך לוגיסטיקה מורכבת יותר עם הרכב"}
+   ]},
+
+  {id:"day7", loc:"ורשה · יום 7", title:"טירת המלוכה והרובע העתיק",
+   body:"<p>ביום רביעי הכניסה לטירת המלוכה חינם! טיול לאורך רחוב המלוכה (Trakt Królewski) עד כיכר השוק העתיקה.</p>",
+   logistics:[],
+   opts:[
+     {icon:"castle", loc:"royalcastle", label:"א' — טירת המלוכה (לא ביום ד')", price:"~30–40 PLN למבוגר", time:"חניה מסביב למרכז + 5 דק' הליכה, מומלץ להשאיר את הרכב בחניון ולהמשיך ברגל"},
+     {icon:"square", loc:"warsawold", label:"ב' — חוץ הטירה בלבד + שיט תיירים בוויסלה", price:"חינם / זול", time:"אותו אזור חניה"}
+   ]},
+
+  {id:"day8", loc:"ורשה · יום 8", title:"פארק לאז'יינקי ומרכז המדע קופרניק",
+   body:"<p>בוקר בפארק לאז'יינקי המלכותי (כניסה חינם, טווסים חופשיים). אחה\"צ: מרכז המדע קופרניק — 450+ תצוגות אינטראקטיביות ופלנטריום.</p>",
+   logistics:[],
+   opts:[
+     {icon:"park", loc:"park", label:"פארק לאז'יינקי", price:"חינם", time:"כ-10 דק' נהיגה מהעיר העתיקה, חניון בכניסה לפארק"},
+     {icon:"atom", loc:"atom", label:"מרכז המדע קופרניק, כרטיס משפחתי", price:"~100–110 ₪", time:"כ-10 דק' נהיגה מלאז'יינקי לאורך הנהר, יש חניון בסמוך"}
+   ]},
+
+  {id:"day9", loc:"ורשה · יום 9", title:"יום פנוי",
+   body:"<p>בחירה בין יום קל עם ילדים קטנים לבין הרפתקה ליום שלם.</p>",
+   logistics:[],
+   opts:[
+     {icon:"pawprint", loc:"pawprint", label:"א' — גן החיות של ורשה", price:"~130 ₪ למשפחה", time:"כ-15 דק' נהיגה מהעיר העתיקה, חניה במקום"},
+     {icon:"gingerbread", loc:"gingerbread", label:"ב' — יום לטורון, נהיגה עצמאית — מוזיאון הג'ינג'רברד", price:"~330 ₪ למשפחה (כניסה+דלק)", time:"כ-2–2.5 שעות נהיגה כל כיוון, כ-200 ק\"מ"}
+   ]},
+
+  {id:"day10", loc:"ורשה · יום 10", title:"טיסת חזרה",
+   body:"<p>בוקר חופשי / קניות אחרונות. החזרת הרכב השכור בשדה התעופה, וטיסה חזרה מוורשה לתל אביב בערב.</p>",
+   logistics:[],
+   opts:[]}
+];
+
+let currentName = "";
+const nameInput = document.getElementById("nameInput");
+const nameStatus = document.getElementById("nameStatus");
+nameInput.addEventListener("input", () => {
+  currentName = nameInput.value.trim();
+  nameStatus.textContent = currentName ? `מסמן/ת בשם ${currentName}` : "";
+  document.querySelectorAll(".note-form button").forEach(b => b.disabled = !currentName);
+});
+
+document.getElementById("budgetToggle").addEventListener("click", () => {
+  document.getElementById("budgetBox").classList.toggle("open");
+});
+
+// ===== FIREBASE SETUP =====
+// 1. Go to https://console.firebase.google.com -> Add project (free)
+// 2. In the project, click the "</>" (Web) icon to register a web app
+// 3. Copy the firebaseConfig object it gives you and paste it below, replacing the placeholder
+// 4. In the left menu: Build -> Realtime Database -> Create Database -> start in test mode
+//    (or paste the security rules from the message this code came with)
+const firebaseConfig = {
+  apiKey: "AIzaSyD9CPWF4BFUpbMcIqMtm0KIiLHRW8VWbdk",
+  authDomain: "holiday-plan-website-2aaf2.firebaseapp.com",
+  databaseURL: "https://holiday-plan-website-2aaf2-default-rtdb.firebaseio.com",
+  projectId: "holiday-plan-website-2aaf2",
+  storageBucket: "holiday-plan-website-2aaf2.firebasestorage.app",
+  messagingSenderId: "411195586428",
+  appId: "1:411195586428:web:cc98fbd08dac30116696f9"
+};
+
+let db = null;
+let firebaseReady = false;
+try{
+  if(firebaseConfig.apiKey !== "REPLACE_ME"){
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    firebaseReady = true;
+  }
+}catch(e){
+  console.error("Firebase init failed:", e);
+}
+
+function dayRef(id){
+  return db.ref(STORE_PREFIX.replace(":", "") + "/" + id);
+}
+
+function renderVotes(votes){
+  const entries = Object.entries(votes || {});
+  if(entries.length === 0) return "";
+  return entries.map(([name,v]) => {
+    const icon = v === "yes" ? "✓" : "✗";
+    return `<span>${icon} ${escapeHtml(name)}</span>`;
+  }).join("");
+}
+
+function renderNotes(notes){
+  if(!notes || notes.length === 0) return "";
+  return notes.map(n => `<div class="note"><span class="meta">${escapeHtml(n.author)}</span>${escapeHtml(n.text)}</div>`).join("");
+}
+
+function escapeHtml(str){
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function buildDayCard(day){
+  const wrap = document.createElement("div");
+
+  if(day.leg){
+    const legEl = document.createElement("div");
+    legEl.className = "leg-title";
+    legEl.textContent = day.leg;
+    wrap.appendChild(legEl);
+  }
+
+  const card = document.createElement("div");
+  card.className = "day-card";
+  const dayNum = day.id.replace("day","");
+
+  const logisticsHtml = (day.logistics || []).map(l =>
+    `<div class="chip">${escapeHtml(l.label)}: <b>${escapeHtml(l.value)}</b></div>`
+  ).join("");
+
+  const optsHtml = (day.opts || []).map(o => {
+    const gmaps = mapsUrl(o.loc);
+    const site = SITES[o.loc];
+    const linksHtml = (gmaps || site) ? `
+        <div class="opt-links">
+          ${gmaps ? `<a href="${gmaps}" target="_blank" rel="noopener">📍 גוגל מפות</a>` : ""}
+          ${site ? `<a href="${site}" target="_blank" rel="noopener">🌐 אתר רשמי</a>` : ""}
+        </div>` : "";
+    return `
+    <div class="opt-card">
+      <div class="opt-icon">
+        <img src="${IMGSRC[o.loc] || ''}" alt="${escapeHtml(o.label)}" loading="lazy"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <span class="opt-icon-fallback">${ICONS[o.icon] || ""}</span>
+      </div>
+      <div class="opt-body">
+        <span class="opt-label">${escapeHtml(o.label)}</span>
+        <div class="opt-meta">
+          <span class="tag time-tag">🚗 ${escapeHtml(o.time)}</span>
+          <span class="tag price-tag">${escapeHtml(o.price)}</span>
+        </div>
+        ${linksHtml}
+      </div>
+    </div>
+  `;
+  }).join("");
+
+  card.innerHTML = `
+    <div class="day-head">
+      <div class="stamp"><span class="stamp-num">${dayNum}</span></div>
+      <div class="day-titles">
+        <div class="day-loc">${escapeHtml(day.loc)}</div>
+        <h2>${escapeHtml(day.title)}</h2>
+      </div>
+    </div>
+    <div class="day-body">${day.body}</div>
+    <div class="logistics">${logisticsHtml}</div>
+    <div class="opts-grid">${optsHtml}</div>
+    <div class="vote-row">
+      <button class="vote-btn yes" data-vote="yes">✓ בא לנו</button>
+      <button class="vote-btn no" data-vote="no">✗ לא מתאים</button>
+    </div>
+    <div class="votes-list" data-role="votes"></div>
+    <div class="notes" data-role="notes">
+      <div data-role="notes-list"></div>
+      <div class="note-form">
+        <input type="text" placeholder="הוסיפו הערה ליום הזה..." data-role="note-input" />
+        <button data-role="note-submit" disabled>שלח</button>
+      </div>
+    </div>
+  `;
+  wrap.appendChild(card);
+
+  let data = {votes:{}, notes:[]};
+
+  function refreshUI(){
+    card.querySelectorAll(".vote-btn").forEach(btn => {
+      const v = btn.getAttribute("data-vote");
+      btn.classList.toggle("active", currentName && data.votes && data.votes[currentName] === v);
+    });
+    card.querySelector('[data-role="votes"]').innerHTML = renderVotes(data.votes);
+    card.querySelector('[data-role="notes-list"]').innerHTML = renderNotes(data.notes);
+  }
+
+  if(firebaseReady){
+    dayRef(day.id).on("value", (snap) => {
+      data = snap.val() || {votes:{}, notes:[]};
+      if(!data.votes) data.votes = {};
+      if(!data.notes) data.notes = [];
+      refreshUI();
+    }, (err) => console.error("Firebase read error:", err));
+  }
+
+  card.querySelectorAll(".vote-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if(!currentName){ nameInput.focus(); nameInput.style.borderColor = "var(--rust)"; return; }
+      if(!firebaseReady){ alert("חיבור לבסיס הנתונים המשותף לא הוגדר עדיין."); return; }
+      const v = btn.getAttribute("data-vote");
+      const next = JSON.parse(JSON.stringify(data));
+      if(!next.votes) next.votes = {};
+      if(next.votes[currentName] === v) delete next.votes[currentName];
+      else next.votes[currentName] = v;
+      dayRef(day.id).set(next).catch(e => console.error("Firebase write error:", e));
+    });
+  });
+
+  const noteInput = card.querySelector('[data-role="note-input"]');
+  const noteSubmit = card.querySelector('[data-role="note-submit"]');
+  noteSubmit.disabled = !currentName;
+  noteSubmit.addEventListener("click", () => {
+    if(!currentName || !noteInput.value.trim()) return;
+    if(!firebaseReady){ alert("חיבור לבסיס הנתונים המשותף לא הוגדר עדיין."); return; }
+    const next = JSON.parse(JSON.stringify(data));
+    if(!next.notes) next.notes = [];
+    next.notes.push({author: currentName, text: noteInput.value.trim(), ts: Date.now()});
+    noteInput.value = "";
+    dayRef(day.id).set(next).catch(e => console.error("Firebase write error:", e));
+  });
+  noteInput.addEventListener("keydown", (e) => { if(e.key === "Enter") noteSubmit.click(); });
+
+  refreshUI();
+  return wrap;
+}
+
+function init(){
+  const container = document.getElementById("days");
+
+  if(!firebaseReady){
+    const warn = document.createElement("div");
+    warn.className = "loading-note";
+    warn.style.color = "var(--rust)";
+    warn.textContent = "⚠️ בסיס הנתונים המשותף עדיין לא מוגדר (ראו הערה בקוד) — הסימונים לא יישמרו עד שיוגדר.";
+    container.appendChild(warn);
+  }
+
+  for(const day of DAYS){
+    const card = buildDayCard(day);
+    container.appendChild(card);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
